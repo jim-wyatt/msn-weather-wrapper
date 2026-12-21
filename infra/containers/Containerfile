@@ -8,7 +8,7 @@
 # (lxml, pydantic-core) install as musllinux wheels straight from the hash-pinned lock.
 
 # Stage 1: Build Next.js frontend (produces .next/standalone/)
-FROM node:26-alpine3.24@sha256:5ad993aa6dbdfde1ee44f2e9d3cfba127e9985815965d4269b7ade77b54a8392 AS frontend-builder
+FROM node:26-alpine3.24@sha256:dd6f241b9c59c6b93629e3b597f4581a834bce342b9834a68cd6cb264abe113f AS frontend-builder
 
 WORKDIR /frontend
 
@@ -28,7 +28,7 @@ COPY frontend/ .
 RUN npm run build
 
 # Stage 2: Install Python dependencies into a virtual environment
-FROM python:3.15-alpine3.24@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd AS python-builder
+FROM python:3.15-alpine3.24@sha256:8dd93c7c85ffa0a934cdbc771f47a0ed90866abb0a0a06ecc3a158764db1d9f1 AS python-builder
 
 WORKDIR /app
 
@@ -58,7 +58,7 @@ COPY backend/ backend/
 RUN python -m pip install --no-cache-dir --no-deps . && python -m pip check
 
 # Stage 3: Final runtime image - no build tools, no supervisor
-FROM python:3.15-alpine3.24@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd
+FROM python:3.15-alpine3.24@sha256:8dd93c7c85ffa0a934cdbc771f47a0ed90866abb0a0a06ecc3a158764db1d9f1
 
 WORKDIR /app
 
